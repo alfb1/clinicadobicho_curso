@@ -34,7 +34,12 @@
                 "output": "./svg"
               }
             ],
-            "styles": ["src/global.scss", "src/theme/variables.scss"],
+            "styles": [ 
+                         "@fullcalendar/angular/skeleton.css", // ALWAYS NEED SKELETON
+                         "@fullcalendar/angular/themes/monarch/theme.css", // YOUR THEME
+                         "@fullcalendar/angular/themes/monarch/palettes/purple.css",
+                         "src/global.scss", "src/theme/variables.scss"
+          ],
             "scripts": []
           },
           "configurations": {
@@ -126,11 +131,11 @@
   "schematics": {
     "@ionic/angular-toolkit:component": {
       "styleext": "scss",
-      "standalone": false
+      "standalone": true
     },
     "@ionic/angular-toolkit:page": {
       "styleext": "scss",
-      "standalone": false
+      "standalone": true
     }
   }
 }

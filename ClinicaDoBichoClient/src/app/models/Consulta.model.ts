@@ -8,4 +8,5 @@ export interface Consulta{
     data?:string;
     motivo?:string;
     observacoes?:string;
+    status:string;
 }

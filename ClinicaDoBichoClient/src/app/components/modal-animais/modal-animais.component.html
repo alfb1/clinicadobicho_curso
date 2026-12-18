@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Selecione o Animal</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()">Fechar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list>
+    @for (animal of animais; track $index){
+      <ion-item button (click)="selecionar(animal)">
+          <ion-avatar slot="start">
+            <img src='https://placehold.co/400'>
+          </ion-avatar>
+          <ion-label>
+            <strong>{{ animal.nome }}</strong> <br />
+            <ion-text>Espécie: {{ animal.especie_nome }}</ion-text> <br />
+            <ion-note color="medium" class="ion-text-wrap">
+              Raça: {{ animal.raca }}
+            </ion-note>
+          </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>

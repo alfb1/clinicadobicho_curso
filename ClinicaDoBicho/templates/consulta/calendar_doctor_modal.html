@@ -3,9 +3,16 @@ Formulário utilizado na template agendar_form_agendar
 Cria uma agendar para selecionar uma data para agendamento
 Exibe agendamentos já cadastrados e os disponíveis
 {% endcomment %}
-
-<div class="modal modal-lg fade" id="calendar_doctor" tabindex="-1">
-    <div class="modal-dialog">
+<div class="modal fade" 
+      id="calendar_doctor" 
+      tabindex="-1"
+      data-bs-backdrop="static" 
+      data-bs-keyboard="false" 
+      aria-labelledby="staticBackdropLabel" 
+      aria-hidden="true"
+      role="dialog"
+      >
+    <div class="modal-dialog modal-lg" >
         <div class="modal-content" id="modalDoctorCalendarDialog">
             <div class="modal-header">
                 <h5 class="modal-title">Ver data Disponível</h5>
@@ -16,4 +23,4 @@ Exibe agendamentos já cadastrados e os disponíveis
             </div>
         </div>
     </div>
-</di>
+</div>

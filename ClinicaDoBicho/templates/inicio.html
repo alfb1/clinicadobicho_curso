@@ -15,7 +15,7 @@
          style="max-height: 400px; object-fit: cover;">
    </div>
 
- <div class="d-flex flex-column justify-content-center gap-3" >
+   <div class="d-flex flex-column justify-content-center gap-3" >
      <div class="card text-center shadow p-4 w-md-25 border-primary 
                  hover-scale" style="width: 350px; transition:transform 0.2s;">
            <a href="{% url 'lista_consultas' %}" 
@@ -24,17 +24,24 @@
 
      <div class="card text-center shadow p-4 border-primary 
                  hover-scale" style="width: 350px; transition:transform 0.2s;">
-           <a href="#" 
+           <a href="{% url 'lista_veterinarios' %}" 
               class="btn btn-transparent text-primary w-100 py-3 fw-bold">Veterinários</a>
      </div>
 
-     <div class="card text-center shadow p-4 border-primary 
-                 hover-scale" style="width: 350px; transition:transform 0.2s;">
+     <div class="card text-center shadow p-4 border-primary hover-scale" 
+          style="width: 350px; transition:transform 0.2s;">
            <a href="{% url 'lista_animais' %}"  
               class="btn btn-transparent text-primary w-100 py-3 fw-bold">Animais</a>
      </div>
-
+     <div class="card text-center shadow p-4 border-primary hover-scale" 
+           style="width: 350px; transition:transform 0.2s;">
+        <a href="{% url 'lista_clientes' %}" 
+               class="btn btn-transparent text-primary w-100 py-3 fw-bold"> Lista Clientes </a>
      </div>
+   </div>
+
+
+
  </div>
 
  <style>

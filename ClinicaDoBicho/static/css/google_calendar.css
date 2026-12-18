@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fa;
+}
+
+/* Container */
+#calendar-container {
+    width: 950px;
+    max-width: 95%;
+    height: 700 px;
+    margin: 30px auto;
+}
+
+/* FullCalendar altura total */
+#calendar {
+    height: 100% !important;
+}
+
+/* Header minimalista */
+.fc .fc-toolbar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 15px;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+}
+
+.fc .fc-button-primary {
+    background: #5c7cfa !important;
+    border: none !important;
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 14px;
+}
+
+.fc .fc-button-primary:hover {
+    background: #4a6ed1 !important;
+}
+
+/* Dias da semana */
+.fc .fc-col-header-cell-cushion {
+    font-weight: 600;
+    color: #555;
+}
+
+/* Dia de hoje suave */
+.fc .fc-day-today {
+    background: rgba(92, 124, 250, 0.08) !important;
+}
+
+/* Eventos minimalistas */
+.fc .fc-event {
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 4px 6px;
+    font-weight: 500;
+    color: #fff !important;
+    border: none !important;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.fc .fc-event:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Cores por tipo de evento */
+.fc .fc-event[data-type="reuniao"] {
+    background: #5c7cfa !important;
+}
+
+.fc .fc-event[data-type="consulta"] {
+    background: #20c997 !important;
+}
+
+.fc .fc-event[data-type="treinamento"] {
+    background: #fd7e14 !important;
+}
+
+/* Slots limpos */
+.fc .fc-timegrid-slot {
+    height: 50px;
+    border: none;
+    background: #fff;
+}
+
+/* Hover suave nas células */
+.fc .fc-daygrid-day:hover {
+    background: rgba(92, 124, 250, 0.06);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Responsivo */ 
+@media screen and (max-width:768px) {
+    .fc .fc-toolbar {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 18px;
+    }
+}

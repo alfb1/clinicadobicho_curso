@@ -4,4 +4,5 @@ export interface Veterinario{
             crmv: string;
             especialidade: string;
             contato: string;
+            foto?:string;
         }

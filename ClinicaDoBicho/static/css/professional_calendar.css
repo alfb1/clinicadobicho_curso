@@ -1,0 +1,299 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e8 10 0%);
+    min-height: 100vh;
+}
+
+/* Container */
+#calendar-container {
+    width: 950px;
+    max-width: 95%;
+    height: 700px;
+    margin: 30px auto;
+    position: relative;
+}
+
+/* Decoração de fundo sutil */
+#calendar-container::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: linear-gradient(45deg, rgba(34, 197, 94, 0.03) 0%,
+            rgba(16, 185, 129, 0.03) 100%);
+    border-radius: 20px;
+    z-index: -1;
+}
+
+/* FullCalendar altura total */
+#calendar {
+    height: 100% !important;
+}
+
+/* Header com tema verde */
+.fc .fc-toolbar {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.12);
+    margin-bottom: 20px;
+    border: 1px solid rgba(34, 197, 94, 0.08);
+}
+
+fc .fc-toolbar-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #065f46;
+    text-shadow: 0 1px 2px rgba(34, 197, 94, 0.1);
+}
+
+/* Botões com tema verde */
+.fc .fc-button-primary {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 10 0%) !important;
+    border: none !important;
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    transition: all 0.3s ease;
+}
+
+.fc .fc-button-primary:hover {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 10 0%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+.fc .fc-button-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+/* Botão ativo */
+.fc .fc-button-active {
+    background: linear-gradient(135deg, #059669 0%, #047857 10 0%) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Dias da semana com destaque verde */
+.fc .fc-col-header-cell-cushion {
+    font-weight: 600;
+    color: #065f46;
+    padding: 12px 8px;
+}
+
+.fc .fc-col-header {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 10 0%);
+    border-radius: 12px 12px 0 0;
+}
+
+.fc .fc-day-today {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%,
+            rgba(16, 185, 129, 0.06) 100%) !important;
+    border: 2px solid rgba(34, 197, 94, 0.2) !important;
+    border-radius: 8px;
+}
+
+/* Eventos com paleta verde aprimorada */
+.fc .fc-event {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    padding: 6px 10px;
+    font-weight: 600;
+    color: #fff !important;
+    border: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+
+.fc .fc-event::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, t ransparent 100%);
+    pointer-events: none;
+}
+
+.fc .fc-event:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Cores por tipo de evento - paleta verde harmoniosa */
+.fc .fc-event[data-type="reuniao"] {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 10 0%) !important;
+}
+
+.fc .fc-event[data-type="consulta"] {
+    background: linear-gradient(135deg, #10b981 0%, #059669 10 0%) !important;
+}
+
+.fc .fc-event[data-type="treinamento"] {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 10 0%) !important;
+
+
+    /* Slots com visual mais limpo */
+    .fc .fc-timegrid-slot {
+        height: 55px;
+        border: none;
+        background: #fff;
+        transition: background-color 0.2s ease;
+    }
+
+    .fc .fc-timegrid-slot:hover {
+        background: rgba(34, 197, 94, 0.02);
+    }
+
+    /* Grid principal */
+    .fc .fc-scrollgrid {
+        border-radius: 0 0 16px 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.08);
+    }
+
+    /* Hover suave nas células com tema verde */
+    .fc .fc-daygrid-day:hover {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.04) 0%,
+                rgba(16, 185, 129, 0.03) 100%);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+    }
+
+    /* Linhas de tempo */
+    .fc .fc-timegrid-axis-cushion {
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    /* Indicador de agora com cor verde */
+    .fc .fc-timegrid-now-indicator-line {
+        border-color: #22c55e !important;
+        border-width: 2px !important;
+    }
+
+    .fc .fc-timegrid-now-indicator-arrow {
+        border-left-color: #22c55e !important;
+        border-right-color: #22c55e !important;
+    }
+
+    /* Seleção de área */
+    .fc .fc-highlight {
+        background: rgba(34, 197, 94, 0.1) !important;
+        border-radius: 8px;
+    }
+
+    /* Estilos para visualização de lista */
+    .fc .fc-list-event:hover {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%,
+                rgba(16, 185, 129, 0.06) 100%) !important;
+        transition: all 0.3s ease;
+    }
+
+    .fc .fc-list-event-dot {
+        border-color: #22c55e !important;
+    }
+
+    .fc .fc-list-day-cushion {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 10 0%);
+        color: #065f46;
+        font-weight: 600;
+    }
+
+    .fc .fc-list-table {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(34, 197, 94, 0.1);
+    }
+
+    .fc .fc-list-event {
+        border-left: 4px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    fc .fc-list-event:hover {
+        border-left-color: #22c55e !important;
+        transform: translateX(4px);
+    }
+
+    .fc .fc-list-event-title {
+        color: #374151;
+        font-weight: 500;
+    }
+
+    fc .fc-list-event-time {
+        color: #059669;
+        font-weight: 600;
+    }
+
+
+    /* Responsivo */
+    @media screen and (max-width:768px) {
+        .fc .fc-toolbar {
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px;
+        }
+
+        .fc .fc-toolbar-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        #calendar-container {
+            margin: 15px auto;
+            height: 600px;
+        }
+    }
+
+    /* Animação de entrada */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    #calendar-container {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Scrollbar personalizada */
+    .fc-scroller::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .fc-scroller::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 4px;
+    }
+
+    .fc-scroller::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #22c55e 0%, #16a34a 10 0%);
+        border-radius: 4px;
+    }
+
+    fc-scroller::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #16a34a 0%, #15803d 10 0%);
+    }
+}

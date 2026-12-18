@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-title>Bem-vindo(a)!</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="welcome-card welcome-card-text">
+    @if (userName()){
+    <h1 class="user-name">Olá, {{ userName() }}!</h1>
+    }
+    <p>Que bom te ver por aqui. O que você gostaria de fazer hoje?</p>
+  </div>
+
+  <!-- Grid centralizado -->
+  <ion-grid class="simple-grid">
+    <ion-row class="ion-justify-content-center row-gap">
+      <ion-col size="auto" class="grid-item">Total : {{ resumoConsulta().todas }}</ion-col>
+      <ion-col size="auto" class="grid-item">Agendadas: {{ resumoConsulta().agendadas }}</ion-col>
+      <ion-col size="auto" class="grid-item">Concluídas: {{ resumoConsulta().concluidas }}</ion-col>
+      <ion-col size="auto" class="grid-item">Canceladas: {{ resumoConsulta().canceladas }}</ion-col>
+    </ion-row>
+  </ion-grid>
+  <!-- Espaço flexível -->
+  <div class="space-flex-1"></div>
+  <!-- Banner de dica no bottom -->
+  <ion-card class="banner-card tip-card">
+    <ion-card-header>
+      <ion-card-title>Dica do Dia</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Não esqueça de vacinar seu pet no mês correto!
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

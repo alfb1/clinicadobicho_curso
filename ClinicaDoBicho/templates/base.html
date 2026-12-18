@@ -11,20 +11,29 @@
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
     <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@5.9.0/locales-all.global.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.19/index.global.min.js"></script>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
+
 <body>
-    
-   <div class="container my-5">
-      <div class="d-flex gap-3 
-                  align-content-center 
-                  justify-content-end 
-                  m-2">
-        {% if request.user.is_authenticated %}
-           <a class="btn btn-transparent">Olá, {{request.user.username}}!</a>
-           <a class="btn btn-danger" href="{% url 'logout' %}">Logout</a>
-        {% endif %}
-      </div>
+  
+  <div class="navbar-clinica">
+        <div>
+          <img src="{% static 'images/logo.png' %}" alt="Veterinário" class="navbar-logo">
+        </div>
+        <div>
+          <a class="navbar-link btn btn-transparent" href="{% url 'home' %}">Inicio</a>
+        </div>
+        <div>
+          {% if request.user.is_authenticated %}
+          <a class="navbar-link btn btn-transparent">Olá, {{ request.user.username }}!</a>
+          <a class="btn btn-danger" href="{% url 'logout' %}">Logout</a>
+          {% endif %}
+        </div>
+   </div>
+
+   <div class="container my-2">
       {% if messages %}
         <div>
         {% for message in messages %}

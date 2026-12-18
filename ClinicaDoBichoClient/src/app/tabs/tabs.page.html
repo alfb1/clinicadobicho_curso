@@ -1,0 +1,26 @@
+<!-- Em src/app/tabs/tabs.page.html -->
+<ion-tabs >
+  <ion-tab-bar slot="bottom" class="custom-tab-bar">
+    <ion-tab-button tab="inicio" href="/tabs/inicio">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Início</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="consultas" href="/tabs/consultas">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-label>Consultas</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="agendar" href="/tabs/agendar">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <ion-label>Agendar</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="pets" href="/tabs/pets">
+      <ion-icon name="paw-outline"></ion-icon>
+      <ion-label>Pets</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="logout" (click)="logout()">
+      <ion-icon name="log-out-outline"></ion-icon>
+      <ion-label>Logout</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

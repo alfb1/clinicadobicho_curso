@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <div class="page-header">
+        <h2 class="page-title">Editar Cliente</h2>
+        <div class="d-flex align-items-center gap-2">
+            <button type="button" onclick="window.history.back()" class="btn btn-secondary">Voltar</button>
+            <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form.nome }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.cpf }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.telefone }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.email }}
+        </div>
+    </div>
+    {{ form.endereco }}
+    <hr>
+</form>
+<div class="d-flex align-items-center gap-2">
+    <h3 class="page-title mt-4">Pets</h3>
+    <button type="button" class="btn btn-success" 
+            data-bs-toggle="modal" data-bs-target="#animalModal">
+       +
+    </button>
+</div>
+<table class="table table-striped" id="animal-table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Raça</th>
+            <th class="table-actions">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for animal in animais %}
+            <tr data-animal-id="{{ animal.id }}">
+                <td>{{ animal.nome }}</td>
+                <td>{{ animal.raca }}</td>
+                <td class="text-center">
+                    <button type="button"
+                            class="btn btn-warning"
+                            data-bs-toggle="modal"
+                            data-bs-target="#animalEditModal{{ animal.id }}">
+                        Editar
+                    </button>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Modal para cada animal -->
+    {{ forms_pet }}
+{% for animal in animais %}  
+    <p>animal id : {{ animal.id }}</p>
+    {% include 'animal/upd_animal_modal.html' %}
+{% endfor %}
+
+{% include 'animal/add_animal_modal.html' %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready( function(){
+        $('.animalEditForm').submit( function(e){
+            e.preventDefault();
+
+            let form = $(this);
+            let animalId = form.data('id');
+
+            $.ajax({
+                url:`/animal/${animalId}/edit/`,
+                method:"POST",
+                data: form.serialize(),
+                success: function(data){
+                    console.warn("Pet Atualizado: ", data);
+                    if (data.success){
+                        // close modal 
+                        $('#animalEditModal' + animalId).modal('hide');
+                        // make a page refresh
+                        windows.location.reload(true); // not work
+                        // history.go(0); not working
+                        //location.replace(location.pathname);
+                        return false;
+                    }else{
+                        alert('Erro: ' + JSON.stringify(data.errors));
+                    }
+                },
+                error: function(){
+                    alert('Erro ao salvar o animal');
+                }
+            });
+        });
+    });
+
+
+     <!--- Jquery for add_animal_modal.html -->
+    /*
+        Formulario Animal
+        Chama a view add_animal
+        Passa os dados do formulario
+        Fecha a tela animalModal
+        seta o campo cpfInput do formulario de pesquisa de cliente
+        seta o campo animalIdInput do formulario de pesquisa de cliente para junto como o cpf reconstruir a tela
+        de agendamento e selecionar o animal que foi cadastrado
+    */
+
+      $('#animalForm').submit(function(e){
+         e.preventDefault();
+         $.ajax({
+               url:"/add_animal/",
+               method:"POST",
+               data:$(this).serialize(),
+               success:function(data){
+                  // close Modal Form
+                  $('#animalModal').modal('hide');
+                  // Adicionar item na tabela html
+                  let html_option_client = `<tr data-animal-id="${data.id}">
+                                                <td>${data.nome}</td>
+                                                <td>${data.raca || '-'}</td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-warning"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#animalEditModal${data.id}">
+                                                             Editar
+                                                    </button>
+                                                </td>
+                                            </tr>`;
+                    $("#animal-table tbody").append(html_option_client);
+               },
+               error:function(xhr){
+                  alert('Erro ao adicionar animal');
+               }
+         });
+      });
+   
+</script>
+{% endblock %}

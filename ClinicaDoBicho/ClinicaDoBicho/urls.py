@@ -18,7 +18,8 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
 from core.api.views import ClienteViewSet, AnimalViewSet, VeterinarioViewSet, ConsultaViewSet
-from core.api.auth import MyTokenObtainPairView
+from core.api.auth import MyTokenObtainPairView, MyTokenRefreshView
+from core.views import LogoutView
 
 router = routers.DefaultRouter()
 router.register(r'clientes', ClienteViewSet, basename="cliente")
@@ -34,6 +35,9 @@ urlpatterns = [
     path("api/", include(router.urls)),
     path("api-auth/", include("rest_framework.urls")),
     path("api/login/",MyTokenObtainPairView.as_view(), name="token_obtain_pai" ),
+    path("api/auth/logout/", LogoutView.as_view(), name="token_logout"),
+    path('api/auth/refresh/', MyTokenRefreshView.as_view(), name='token_refresh'),
+
 ]
 
 

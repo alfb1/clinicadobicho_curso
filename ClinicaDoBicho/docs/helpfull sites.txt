@@ -29,7 +29,25 @@ https://angular.dev/guide/forms
 Ionic Framework :
 https://ionicframework.com/docs
 
+https://ionic.io/ionicons
+
+https://ionicframework.com/docs/layout/css-utilities#justify-content
 
 Django Docs :
 https://docs.djangoproject.com/
 
+Custom Tags : 
+https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/
+
+Python If Else in One Line:
+https://www.geeksforgeeks.org/python/one-liner-for-python-if-elif-else-statements/
+
+
+Django filter not, in, etc :
+https://www.geeksforgeeks.org/python/how-to-perform-or-and-and-not-in-django-queryset-filtering/
+
+https://stackoverflow.com/questions/27734971/django-q-queries
+
+
+Model Instance Reference  - clean, clena_all, clean_field:
+https://docs.djangoproject.com/en/6.1/ref/models/instances/

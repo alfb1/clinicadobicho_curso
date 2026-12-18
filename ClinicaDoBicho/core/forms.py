@@ -1,5 +1,6 @@
 from django import forms
-from .models  import Consulta, Animal, Cliente
+from .models  import Consulta, Animal, Cliente, Veterinario
+from django.contrib.auth.models import User
 
 # Formulário para o modulo Consulta
 
@@ -7,7 +8,8 @@ class ConsultaForm(forms.ModelForm):
     class Meta:
         model = Consulta
         fields = ['animal', 'veterinario', 'data', 'motivo', 'observacoes']
-        widgets = {'data': forms.DateTimeInput(attrs={'type':'datetime-local'}),
+        widgets = {'data': forms.DateTimeInput(attrs={'type':'datetime-local', 'class' : 'form-control'},
+                                               format='%Y-%m-%dT%H:%M'),
     }
 
     def __init__(self, *args, **kwargs):
@@ -62,3 +64,41 @@ class ClienteForm(forms.ModelForm):
 
         for field in self.fields.values():
             field.widget.attrs.update({'class': 'form-control'})
+
+    def save( self, commit=True):
+        """
+        Cria usuários para cliente que não possuem um usuário associado
+        """
+        cliente = super().save(commit=False)
+        print( "[FORMS -save]", cliente)
+              
+        if not cliente.usuario: # usuario == null, vazio 
+            if cliente.email:
+                username = cliente.email.split('@')[0]
+            else:
+                username = cliente.nome 
+
+            senha = cliente.cpf 
+            user = User.objects.create_user(
+                            username = username, 
+                            email = cliente.email,
+                            password = senha,
+                            first_name = cliente.nome )
+            cliente.usuario = user 
+
+        if commit:
+            cliente.save() 
+
+        return cliente 
+
+# VETERINARIO
+
+class VeterinarioForm(forms.ModelForm):
+ class Meta:
+     model = Veterinario
+     fields = ['nome', 'crmv', 'especialidade', 'contato']
+ 
+ def __init__(self, *args, **kwargs):
+     super().__init__(*args, **kwargs)
+     for field in self.fields.values():
+         field.widget.attrs.update({'class': 'form-control'})

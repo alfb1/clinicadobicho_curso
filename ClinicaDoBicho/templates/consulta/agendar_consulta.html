@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h2>Agendar Consulta</h2>
+<div class="page-header">
+ <h2 class="page-title">Agendar Consulta</h2>
+</div>
 
 <!-- Buscar Cliente-->
-
    <form class="row g-3 mb-4" method="post">
       {% csrf_token %}
       <input type="hidden" id="clienteIdInput" />
@@ -20,14 +21,13 @@
 
       <div class="col-auto">
          <button type="button" 
-               class="btn btn-success" 
-               data-bs-toggle="modal"
-               data-bs-target="#clienteModal">
+                 class="btn btn-success" 
+                 data-bs-toggle="modal"
+                 data-bs-target="#clienteModal">
                +
          </button>
       </div>
    </form>
-
 
 {% if cliente %}
    <!-- Cliente-->
@@ -44,50 +44,55 @@
    </div>
 
    <!-- Lista de animais -->
-   <div class="d-flex justify-content-between align-items-center mb-3">
-      <h5 class="card-title mb-0">Pets</h5>
-      <button type="button" 
-            class="btn btn-sm btn-success" 
-            data-bs-toggle="modal" 
-            data-bs-target="#animalModal">
-         + Adicionar Pet
-      </button>
+   <div class="card shadow-sm mb-4">
+      <div class="card-body">
+         <div class="row">
+         <div class="col-auto"><h5 class="card-title mb-0">Pets</h5></div>
+         <div class="col-auto">
+         <button type="button" 
+               class="btn btn-sm btn-success" 
+               data-bs-toggle="modal" 
+               data-bs-target="#animalModal">
+            + Adicionar Pet
+         </button></div></div>
+
+         {% if animais %}
+            <ul class="list-unstyled" id="animalList">
+               {% for animal in animais %}
+                  <li class="list-group-item">
+                     <strong>{{ animal.nome }}</strong> | {{ animal.raca }}
+                     {% comment %}
+                     # utilizado pelo jquery para identificar o botao pressionado
+                     # data-animal-id : $this.data('animalId').val()
+                     {% endcomment %}
+                     
+                        <button type="button" 
+                              class="btn btn-info btn-sm select-animal-btn" 
+                              data-animal-id="{{ animal.id }}"
+                                 >Selectionar</button>
+                     
+                  </li>
+               {% endfor %}
+            </ul>
+         {% else %}
+            <p class="text-muted">Não existem animais cadastrados ainda.</p>
+         {% endif %}
+
+      </div>
    </div>
 
-
-   {% if animais %}
-      <ul class="list-unstyled" id="animalList">
-         {% for animal in animais %}
-            <li class="list-group-item">
-               <strong>{{ animal.nome }}</strong> / {{ animal.raca }}
-               {% comment %}
-               # utilizado pelo jquery para identificar o botao pressionado
-               # data-animal-id : $this.data('animalId').val()
-               {% endcomment %}
-               <button type="button" 
-                       class="btn btn-info btn-sm select-animal-btn" 
-                       data-animal-id="{{ animal.id }}"
-                         >Selectionar</button>
-            </li>
-         {% endfor %}
-      </ul>
-   {% else %}
-      <p class="text-muted">Não existem animais cadastrados ainda.</p>
-   {% endif %}
-
-   {% include 'add_animal_modal.html' %}
-
-
+   
+   {% include 'animal/add_animal_modal.html' %}
    
    <!--- Jquery for add_animal_modal.html -->
    {% comment %}
-   Formulario Animal
-   Chama a view add_animal
-   Passa os dados do formulario
-   Fecha a tela animalModal
-   seta o campo cpfInput do formulario de pesquisa de cliente
-   seta o campo animalIdInput do formulario de pesquisa de cliente para junto como o cpf reconstruir a tela
-   de agendamento e selecionar o animal que foi cadastrado
+      Formulario Animal
+      Chama a view add_animal
+      Passa os dados do formulario
+      Fecha a tela animalModal
+      seta o campo cpfInput do formulario de pesquisa de cliente
+      seta o campo animalIdInput do formulario de pesquisa de cliente para junto como o cpf reconstruir a tela
+      de agendamento e selecionar o animal que foi cadastrado
    {% endcomment %}
    <script>
       $('#animalForm').submit(function(e){
@@ -97,12 +102,10 @@
                method:"POST",
                data:$(this).serialize(),
                success:function(data){
-
                   // close Modal Form
                   $('#animalModal').modal('hide');
 
                   /*
-
                   // add new animal to list
          
                   let html_option = `<li class="list-group-item">
@@ -137,16 +140,12 @@
       });
    </script>
 
-   
 {% endif %}
 <!-- Form Agendar -->
 
-
-
 {% if cliente and animais %}
-   <hr>
 
-   {% include 'agendar_form_agendar.html' %}
+{% include 'consulta/agendar_form_agendar.html' %}
 
    <!--- Jquery-->
 
@@ -217,11 +216,12 @@ executa uma nova pesquisa em buscar clientes
 
     function initializeCalendar(){
       // Obter o ID do veterinario selecionado
+      console.log("initializeCalendar");
       let veterinarioSelect = document.querySelector('[name="veterinario"]');
       let veterinarioId = veterinarioSelect ? veterinarioSelect.value : null;
 
       if (!veterinarioId){
-         altert('Campo veterinário precisa estar preenchido');
+         alert('Campo veterinário precisa estar preenchido');
          return;
       }
 
@@ -247,24 +247,28 @@ executa uma nova pesquisa em buscar clientes
          initialView: 'timeGridWeek',
          locale:'pt-br',
          events:'/eventos_doctor/?veterinario=' + veterinarioId,
-
+         nowIndicator: true,
+         expandRows: true, // expande as linhas para ocupar todo o espaço
+           
+          // Configuraçoes de horario
+         slotMinTime : '08:00:00', //inicio consulta - inicio da agenda
+         slotMaxTime : '17:00:00', //fim consultas - ultimo horario da agenda menos o intervalo
+         slotDuration : '01:00:00', // tempo entre uma linha e outra no horario
+         slotLabelInterval: '01:00', // rótulo a cada hora
+         // 
+         allDaySlot: false, 
+         // Horario de trabalho - menos almoço
+         businessHours : [
+            { daysOfWeek: [1, 2, 3, 4, 5], startTime:'08:00', endTime:'12:00' },
+            { daysOfWeek: [1, 2, 3, 4, 5], startTime:'13:00', endTime:'17:00' },
+         ],
+         weekends: false, // não mostra sábado e domingo
          headerToolbar: {
             left:'prev,next,today',
             center:'title',
             right:'dayGridMonth, timeGridWeek, timeGridDay, listWeek'
          },
 
-         // Configuraçoes de horario
-         slotMinTime : '08:00:00', //inicio consulta - inicio da agenda
-         slotMaxTime : '17:00:00', //fim consultas - ultimo horario da agenda menos o intervalo
-         slotDuration : '01:00:00', // tempo entre uma linha e outra no horario
-         allDaySlot: false, 
-
-         // Horario de trabalho - menos almoço
-         businessHours : [
-            { daysOfWeek: [1, 2, 3, 4, 5], startTime:'08:00', endTime:'12:00' },
-            { daysOfWeek: [1, 2, 3, 4, 5], startTime:'13:00', endTime:'17:00' },
-         ],
          // Manipuladores de eventos simplificados
          dateClick:function(info){
             //Verificar se é hora de almoço
@@ -279,6 +283,7 @@ executa uma nova pesquisa em buscar clientes
                      // Seleionar horário disponível
                      //const dataFormatada = info.event.start.toISOString().slice(0,16).replace('T','');
                      const dataFormatada = get_date_time_calendar(info);
+                     console.log('DATA FORMATADA : ', dataFormatada);
                      document.querySelector('[name="data"]').value = dataFormatada;
                      $('#calendar_doctor').modal('hide');
                   }
@@ -290,14 +295,13 @@ executa uma nova pesquisa em buscar clientes
                if (info.event.title === "Disponível"){
                   // Seleionar horário disponível
                   const dataFormatada = get_date_time_calendar(info);
+                  console.log('DATA FORMATADA : ', dataFormatada);
                   document.querySelector('[name="data"]').value = dataFormatada;
                   $('#calendar_doctor').modal('hide');
                }else{
                   alert("Consulta já agendada: " + info.event.title);
                }
-
                return false;
-
          },
 
       });

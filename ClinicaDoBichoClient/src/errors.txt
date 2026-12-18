@@ -1,0 +1,20 @@
+
+Could not find an NgModule. Use the skip-import option to skip importing in NgModule. [ERROR] Could not generate page
+
+
+Solution : angular.json
+
+In 2024+, newer versions of Angular use standalone components by default. If you try to add ionic to an existing project, you will get this error as it try to use modules.
+
+Make sure your schematics specify standalone for the schematics to avoid the NgModule import error.
+
+"schematics": {
+    "@ionic/angular-toolkit:component": {
+      "styleext": "scss",
+      "standalone": true
+    },
+    "@ionic/angular-toolkit:page": {
+      "styleext": "scss",
+      "standalone": true
+    }
+  }

@@ -9,4 +9,5 @@ export interface Animal{
             idade: string;
             peso: string;
             doneo: Dono;
+            foto?:string;
         }

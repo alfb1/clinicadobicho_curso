@@ -1,0 +1,52 @@
+
+
+<ion-header>
+  <ion-toolbar >
+    <ion-title>Consulta {{consulta?.animal?.nome}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()"><ion-icon name="close-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+<ion-content class="ion-padding">
+   <form [formGroup]="consultaForm" (submit)="submitAgenda()">
+     <ion-list>
+        <ion-item>
+            <ion-icon aria-hidden="true" name="paw-outline" slot="start"></ion-icon>
+            <ion-label for="animal-nome" position="stacked">Pet :
+            </ion-label> 
+            <p><strong>{{consulta?.animal?.nome}}</strong></p>
+        </ion-item>
+        <ion-item>
+            <ion-icon aria-hidden="true" name="medkit-outline"  slot="start"></ion-icon>
+            <ion-label for="veterinario-nome" position="stacked">Veterinario : </ion-label>
+            <p><strong>{{consulta?.veterinario?.nome}}</strong></p>
+        </ion-item>
+        <ion-item>
+            <ion-icon aria-hidden="true" name="calendar-outline"  slot="start"></ion-icon>
+            <ion-label for="consulta-data" position="stacked">Data :  </ion-label>
+            <p><strong>{{consulta?.data}}</strong></p>
+        </ion-item>
+        <ion-item>
+            <ion-icon name="reader-outline" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label for="motivo"  position="stacked">Motivo : </ion-label>
+            <ion-textarea id="motivo" formControlName="motivo"/>
+        </ion-item>
+        <ion-item>
+            <ion-icon name="chatbubble-ellipses-outline" slot="start" aria-hidden="true"></ion-icon>
+            <ion-label for="observacoes"  position="stacked">Observações : </ion-label>
+            <ion-textarea id="observacaos" formControlName="observacoes" />
+        </ion-item>
+
+        </ion-list>
+  
+            <ion-button type="submit" color="primary">
+              <ion-icon name="checkmark-circle-outline"></ion-icon> Alterar
+            </ion-button>
+            <ion-button (click)="fechar()" color="danger">
+              <ion-icon name="arrow-undo-circle-outline"></ion-icon> Cancelar</ion-button>
+
+   </form>
+</ion-content>

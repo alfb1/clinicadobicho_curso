@@ -1,0 +1,29 @@
+<!-- Modal -->
+<div class="modal fade" 
+     id="veterinarioModal" 
+     tabindex="-1" 
+     data-bs-backdrop="static" 
+     data-bs-keyboard="false" 
+     aria-labelledby="staticBackdropLabel" 
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Adicionar Veterinário
+                </h5>
+                <button class="btn-close" 
+                        data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="veterinarioForm" method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

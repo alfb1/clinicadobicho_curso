@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Editar Veterinário</h2>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="page-footer">
+
+        <div class="d-flex align-items-right gap-2">
+            <button type="button" onclick="window.history.back()" 
+                    class="btn btn-secondary">Voltar</button>
+            <button type="submit" 
+                    class="btn btn-primary">Salvar</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

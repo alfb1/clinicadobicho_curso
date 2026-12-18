@@ -24,5 +24,25 @@
     cadastra observaçoes
     pressiona o botao agendar
        
-      
-                               
+
+  usuario kratos
+  senha 123andre
+
+
+  18-11-26
+  Problema no formulario "Editar usuario" :
+  
+     Ao adicionar um novo animal se o usuário clickar para "editar" o 
+programa não consegue visualizar o modal para esse novo animal. 
+
+  Agendar consulta : Problema no modal novo usuario erro com click no botão adicionar, está 
+acionando o calendário após fecharo modal de inserir usuário.
+
+ 19-11-26
+ Em lista de veterinarios colocar ordenação nos titulos da grid
+
+ 23-11-26
+ Erro no login :
+ a animação de carregar continua mesmo com o erro
+
+                

@@ -1,29 +1,72 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar class="custom-toolbar">
     <ion-title>Consultas</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-list>
-    @for (consulta of consultas(); track $index) {
-    <ion-card class="consulta-card">
-      <ion-card-header>
-        <ion-card-subtitle>{{ consulta.data | date:'short' }}</ion-card-subtitle>
-        <ion-card-title>Dono: {{ consulta.animal?.doneo.nome }}</ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <p>Nome do Pet: {{ consulta.animal!.nome }}</p>
-        <p>Tipo de Espécie: {{ consulta.animal?.especie_nome }}</p>
-        <p>Veterinário: {{ consulta.veterinario?.nome }}</p>
-        <p>Motivo: {{ consulta.motivo }} </p>
-      </ion-card-content>
-    </ion-card>
+  <ion-segment [(ngModel)]="filtroStatus" (ionChange)="filtrarConsultas()" >
+   <ion-segment-button value="todas"><ion-label>Todas</ion-label></ion-segment-button>
+   <ion-segment-button value="agendada"><ion-label>Agendadas</ion-label></ion-segment-button> 
+   <ion-segment-button value="concluida"><ion-label>Concluídas</ion-label></ion-segment-button> 
+   <ion-segment-button value="cancelada"><ion-label >Canceladas</ion-label></ion-segment-button> 
+  </ion-segment>
+
+  @if(consultasFiltradas().length === 0){
+    <div class="sem-consultas">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <h3>Sem consultas até o momento.</h3>
+      <p>Você não possui consultas {{ filtroStatus() !== 'todas' ? 'com este status' : '' }}</p>
+
+    </div>
+  }
+
+  <div class="consultas-grid">
+    @for (consulta of consultasFiltradas(); track $index){
+      <ion-card class="consulta-card" 
+               [ngClass]="'status-' + (consulta.status || 'agendada').toLowerCase()">
+          <div class="status-indicator">
+            <ion-badge [ngClass]="'badge-' + (consulta.status || 'agendada').toLowerCase()">
+              {{ consulta.status }}
+            </ion-badge>
+          </div>
+          <ion-card-header>
+            <ion-card-subtitle>
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ consulta.data | date:'dd/MM/yyyy HH:mm'}}
+            </ion-card-subtitle>
+            <ion-card-title class="pet-nome">
+                {{ consulta.animal?.nome }}
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+              <div class="info-row">
+                <ion-icon name="person-outline"></ion-icon>
+                {{ consulta.animal?.doneo.nome }}
+              </div>
+              <div class="info-row">
+                <ion-icon name="paw-outline"></ion-icon>
+                {{ consulta.animal?.especie_nome }}
+              </div>
+              <div class="info-row">
+                <ion-icon name="medkit-outline"></ion-icon>
+                {{ consulta.veterinario?.nome }}
+              </div>
+              @if(consulta.status!="Cancelada"){
+              <ion-buttons class="ion-justify-content-center">
+                  <ion-button size="small" color="warning" (click)="showModalAlterarConsulta(consulta)">
+                    <ion-icon size="large" name="create-outline"></ion-icon>
+                  </ion-button >
+                  <ion-button size="small" color="danger" (click)="showModalConfirmarCancelarConsulta(consulta)">
+                    <ion-icon size="large" name="hand-left-outline"></ion-icon>
+                  </ion-button>
+               </ion-buttons>
+               }
+
+          </ion-card-content>
+          
+      </ion-card>
     }
-    @empty{
-      <ion-item>
-        No results found.
-      </ion-item>
-    }
-  </ion-list>
+  </div>
+
 </ion-content>

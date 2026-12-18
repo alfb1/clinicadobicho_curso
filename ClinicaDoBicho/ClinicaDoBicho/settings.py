@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 from django.contrib.messages import constants 
+# For JWT
+from datetime import timedelta
 
 MESSAGE_TAGS = {
     constants.ERROR:'alert-danger',
@@ -37,14 +39,37 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 # Permitir todas as origens (para teste)
-# CORS_ALLOW_ALL_ORIGINS = True
+CORS_ORIGIN_ALLOW_ALL = True
 # Ou, para mais segurança, permitir apenas seu app:
 CORS_ALLOWED_ORIGINS = [
  "http://localhost:8100", 
  "http://localhost:4200",
  ]
 
+CORS_ALLOW_HEADERS = (
+    "accept",
+    "authorization",
+    "content-type",
+    "user-agent",
+    "x-csrftoken",
+    "x-requested-with",
+    "bearer",
+    "Access-Control-Allow-Header",
+
+)
+
 # Application definition
+CORS_ALLOWED_METHODS = ['GET', 'POST', 'OPTIONS']
+CORS_ALLOW_CREDENTIALS = True
+
+# JWT SETTINGS
+SIMPLE_JWT = {
+ 'ACCESS_TOKEN_LIFETIME': timedelta(days=7),#timedelta(hours=1), #'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15), # tempo do access token
+ 'REFRESH_TOKEN_LIFETIME': timedelta(days=7), # tempo do refresh token
+ 'ROTATE_REFRESH_TOKENS': True,  # gera refresh tokennovo ao renovar
+ 'BLACKLIST_AFTER_ROTATION': True,  # invalida refresh antigo
+ 'AUTH_HEADER_TYPES': ('Bearer',), # cabeçalho Authorization: Bearer <token>
+}
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -53,14 +78,17 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core',
+    'corsheaders',    # cors
     'rest_framework', # Rest
     'rest_framework.authtoken', # Rest
-    'corsheaders',    # cors
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
+    'core',
 ]
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware', # Cors - Colocar no topo
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -122,14 +150,10 @@ AUTH_PASSWORD_VALIDATORS = [
 REST_FRAMEWORK = {
     # Use Django's standard `django.contrib.auth` permissions,
     # or allow read-only access for unauthenticated users.
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
-        "rest_framework.permissions.IsAdminUser",
-        "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
-    ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
+        
     ]
 
 }

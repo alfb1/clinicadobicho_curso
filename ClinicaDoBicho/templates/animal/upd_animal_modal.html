@@ -1,0 +1,26 @@
+{% load custom_tags %}
+<!-- upd_animal_modal.html -->
+ <div class="modal fade" id="animalEditModal{{ animal.id }}" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar Pet : {{ animal.nome }}
+                </h5>
+                <button class="btn-close" data-bs-dismiss="modal" 
+                        aria-label="Close" ></button>
+            </div>
+            <div class="modal-body">
+                <form id="animalEditForm" 
+                      class="animalEditForm" data-id="{{ animal.id }}">
+                    {% csrf_token %}
+                    {{ forms_pet|get_item:animal.id }}
+
+                    <div class="mt-3 text-end">
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>    
+    </div>
+ </div>

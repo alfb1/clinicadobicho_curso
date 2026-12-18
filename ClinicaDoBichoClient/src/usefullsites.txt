@@ -1,0 +1,16 @@
+Storage
+
+https://www.npmjs.com/package/@ionic/storage-angular?activeTab=readme
+
+
+rxjs :
+
+https://www.learnrxjs.io/learn-rxjs/operators/creation/from
+
+fullCalendar :
+
+https://fullcalendar.io/docs/toolbarElements
+
+ionic modal controller
+
+https://ionicframework.com/docs/v3/api/components/modal/ModalController/
